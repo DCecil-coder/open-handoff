@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://open-handoff.example/handoff-kit/schema/handoff.schema.json",
+  "title": "Open Handoff capability descriptor",
+  "description": "Published at /.well-known/handoff.json by an Open Agentic Web site that accepts or issues referrals.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol", "version", "site", "accepts", "receipt"],
+  "properties": {
+    "protocol": { "const": "open-handoff/v1" },
+    "version": { "type": "integer", "minimum": 1 },
+    "site": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "role", "network"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "role": { "enum": ["coordinator", "specialist"] },
+        "network": { "type": "string", "minLength": 1 },
+        "summary": { "type": "string" }
+      }
+    },
+    "accepts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["need", "shareable_fields"],
+        "properties": {
+          "need": { "type": "string", "minLength": 1 },
+          "shareable_fields": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 },
+            "uniqueItems": true
+          },
+          "never_fields": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 },
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "peers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "handoff", "network"],
+        "properties": {
+          "name": { "type": "string" },
+          "handoff": { "type": "string" },
+          "network": { "type": "string" }
+        }
+      }
+    },
+    "receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "chain"],
+      "properties": {
+        "algorithm": { "const": "SHA-256" },
+        "chain": { "const": "parent_hash" },
+        "signature": { "enum": ["none", "ECDSA-P-256"] }
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "protocol": "open-handoff/v1",
+  "version": 1,
+  "site": {
+    "name": "Open Handoff",
+    "role": "coordinator",
+    "network": "open_handoff",
+    "summary": "KYB Vault & Intake Hub. Qualifies a business once and hands only approved compliance fields to a specialist site."
+  },
+  "accepts": [
+    {
+      "need": "kyb-onboarding",
+      "shareable_fields": ["legal_name", "jurisdiction", "entity_status", "ein_verified", "ein_last4", "formation_state", "business_category", "shipping_region", "kyb_tier", "proof_hash"],
+      "never_fields": ["passport_number", "residential_address", "bank_balance", "ubo_dob", "full_ein"]
+    }
+  ],
+  "peers": [
+    { "name": "ClearRail Payments", "handoff": "/gateway/.well-known/handoff.json", "network": "/gateway/clearrail_payments" },
+    { "name": "Meridian Supply Co.", "handoff": "/supplier/.well-known/handoff.json", "network": "/supplier/meridian_supply" }
+  ],
+  "receipt": { "algorithm": "SHA-256", "chain": "parent_hash", "signature": "ECDSA-P-256" }
+}

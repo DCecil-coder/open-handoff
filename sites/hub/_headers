@@ -1,0 +1,36 @@
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/open_handoff.network.json
+  Access-Control-Allow-Origin: *
+/links.json
+  Access-Control-Allow-Origin: *
+/agent-mcp.json
+  Access-Control-Allow-Origin: *
+/.well-known/*
+  Access-Control-Allow-Origin: *
+/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'
+/gateway/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/gateway/clearrail_payments.network.json
+  Access-Control-Allow-Origin: *
+/gateway/links.json
+  Access-Control-Allow-Origin: *
+/gateway/agent-mcp.json
+  Access-Control-Allow-Origin: *
+/gateway/.well-known/*
+  Access-Control-Allow-Origin: *
+/gateway/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'
+/supplier/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/supplier/meridian_supply.network.json
+  Access-Control-Allow-Origin: *
+/supplier/links.json
+  Access-Control-Allow-Origin: *
+/supplier/agent-mcp.json
+  Access-Control-Allow-Origin: *
+/supplier/.well-known/*
+  Access-Control-Allow-Origin: *
+/supplier/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'

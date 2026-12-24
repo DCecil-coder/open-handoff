@@ -1,0 +1,14 @@
+{
+  "name": "handoff-kit",
+  "version": "1.0.0",
+  "description": "Consent, receipts and discovery for Open Agentic Web referrals.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./schema": "./schema/handoff.schema.json"
+  },
+  "bin": {
+    "handoff-validate": "./bin/validate.mjs"
+  }
+}

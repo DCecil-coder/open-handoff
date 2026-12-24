@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Wholesale Supplier — Meridian Supply Co. checks Net-30 trade credit from approved KYB fields and does not need an EIN, passport number, home address, or bank balance.">
+    <title>Wholesale Supplier — Meridian Supply Co.</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="agent-manifest" href="agent-manifest.json">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="mast">
+      <a class="brand" href="./">
+        <svg class="wordmark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#f59e0b"/><path d="M8 24h20M11 24V16l7-6 7 6v8" fill="none" stroke="#111322" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 24v-5h4v5" fill="none" stroke="#111322" stroke-width="2.2"/></svg>
+        <span class="brand-copy"><strong>Meridian Supply Co.</strong><em>Wholesale trade desk</em></span>
+      </a>
+      <nav class="site-switch" aria-label="The three websites">
+        <a href="../" title="KYB Vault & Intake Hub">Vault</a>
+        <a href="../gateway/" title="Payment Gateway — ClearRail Payments">Gateway</a>
+        <a href="./" aria-current="page" title="Wholesale Supplier — Meridian Supply Co.">Supplier</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Wholesale Supplier — Meridian Supply Co.</p>
+        <h1>This site opens the trade account.</h1>
+        <p class="lede">Meridian Supply Co. is an independent wholesale supplier. A referral from the KYB Vault may include the legal name, jurisdiction, entity status, and shipping region. This site does not need an EIN. Passport numbers, home address, bank balances, owner dates of birth, and any EIN field are dropped.</p>
+        <div class="stat-row">
+          <div><strong>Net-30</strong><span>sample terms</span></div>
+          <div><strong>$25,000</strong><span>US & EU limit</span></div>
+          <div><strong>No EIN</strong><span>required here</span></div>
+        </div>
+        <div id="supplier-status" class="status-panel" aria-label="Trade onboarding status">
+          <div><strong id="status-account">Awaiting referral</strong><span>Trade account on this desk</span></div>
+          <div><strong id="status-terms">Net-30</strong><span>Sample wholesale terms</span></div>
+          <div><strong id="status-limit">$25,000</strong><span>US & EU credit line</span></div>
+          <div><strong>No EIN required</strong><span>EIN fields are dropped on arrival</span></div>
+        </div>
+      </section>
+      <section id="inbox" class="panel" hidden>
+        <p class="eyebrow">Received referral</p>
+        <h2>Trade fields that arrived</h2>
+        <p class="muted" id="inbox-note">Only accepted trade fields are kept. EIN fields, passport number, residential address, bank balance, and owner date of birth are dropped.</p>
+        <div id="inbox-fields" class="chip-board"></div>
+        <p id="credit" class="muted"></p>
+        <p id="inbox-receipt" class="hash"></p>
+        <button id="verify-receipt" type="button" class="button">Verify this receipt</button>
+        <p id="verify-status" role="status"></p>
+      </section>
+      <section id="assistant" class="assistant panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Wholesale Supplier — Meridian Supply Co.</p>
+            <h2>Ask about Net-30 eligibility</h2>
+          </div>
+          <p id="assistant-status" class="status-pill" role="status">Connecting</p>
+        </div>
+        <p class="muted">The agent network runs in this browser. Judges can chat with the keyless live model. A visitor key stays optional.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+      <section id="rules" class="panel">
+        <p class="eyebrow">Trade book</p>
+        <h2>Net-30 regions</h2>
+        <div id="rule-list" class="slot-list"></div>
+      </section>
+    </main>
+    <footer>Wholesale Supplier — Meridian Supply Co. · Independent of the KYB Vault and Payment Gateway — ClearRail Payments · 555-0188</footer>
+  </body>
+</html>

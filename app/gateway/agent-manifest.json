@@ -1,0 +1,64 @@
+{
+  "brand": "Payment Gateway",
+  "networks": [
+    {
+      "name": "clearrail_payments",
+      "front_man": "gateway_desk",
+      "hocon": "./clearrail_payments.network.json",
+      "description": "Check merchant eligibility, take a consented KYB referral, and reserve an onboarding slot after you confirm.",
+      "tags": ["open-handoff", "payments"],
+      "sample_queries": [
+        "Does Northstar Goods LLC pre-qualify, and what fee tier applies?",
+        "Reserve the Monday morning onboarding slot.",
+        "Can you open a wholesale trade account for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://open-handoff-ai.lemonhq.workers.dev/v1",
+    "mock": false,
+    "publisher_funded": true,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This gateway answers callers. It does not call other sites."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "clearrail_payments",
+    "front_man": "gateway_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#4338ca" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "clearrail_payments",
+        "front_man": "gateway_desk",
+        "aliases": ["clearrail_payments", "gateway_desk"],
+        "url": "clearrail_payments"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_gateway_state", "check_merchant_eligibility", "receive_handoff", "reserve_onboarding_slot"]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "protocol": "open-handoff/v1",
+  "version": 1,
+  "site": {
+    "name": "Meridian Supply Co.",
+    "role": "specialist",
+    "network": "meridian_supply",
+    "summary": "Wholesale Supplier — Meridian Supply Co. Accepts approved trade fields for Net-30 eligibility. Does not need an EIN."
+  },
+  "accepts": [
+    {
+      "need": "trade-credit",
+      "shareable_fields": ["legal_name", "jurisdiction", "entity_status", "business_category", "shipping_region"],
+      "never_fields": ["passport_number", "residential_address", "bank_balance", "ubo_dob", "full_ein", "ein_verified", "ein_last4"]
+    }
+  ],
+  "receipt": { "algorithm": "SHA-256", "chain": "parent_hash", "signature": "ECDSA-P-256" }
+}

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Verify your business across platforms without re-uploading sensitive docs. The KYB Vault passes only approved compliance fields to ClearRail Payments and Meridian Supply Co., then writes a receipt you can check.">
+    <title>KYB Vault · Verify your business without re-uploading docs</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="agent-manifest" href="agent-manifest.json">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="mast">
+      <a class="brand" href="./">
+        <svg class="wordmark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#2ec4d6"/><path d="M11 17v-3a7 7 0 0 1 14 0v3" fill="none" stroke="#07111c" stroke-width="2.2"/><rect x="9" y="17" width="18" height="11" rx="2" fill="none" stroke="#07111c" stroke-width="2.2"/><circle cx="18" cy="22.5" r="1.6" fill="#07111c"/></svg>
+        <span class="brand-copy"><strong>KYB Vault</strong><em>Obsidian trust console</em></span>
+      </a>
+      <nav class="site-switch" aria-label="The three websites">
+        <a href="./" aria-current="page" title="KYB Vault & Intake Hub">Vault</a>
+        <a href="gateway/" title="Payment Gateway — ClearRail Payments">Gateway</a>
+        <a href="supplier/" title="Wholesale Supplier — Meridian Supply Co.">Supplier</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <p class="eyebrow">KYB Vault & Intake Hub</p>
+        <h1>Verify your business across platforms—without re-uploading sensitive docs.</h1>
+        <p class="lede">Example: A US LLC founder qualifies once. Open Handoff passes only approved compliance fields to an independent Payment Gateway (ClearRail Payments) and Wholesale Supplier (Meridian Supply Co.)—blocking passport numbers, home address, and bank balances—with a verifiable cryptographic receipt.</p>
+        <ol class="site-story" aria-label="The three websites in this handoff">
+          <li><strong>1. KYB Vault & Intake Hub</strong><span>This hub qualifies Northstar Goods LLC once and asks which compliance fields may travel.</span></li>
+          <li><strong>2. Payment Gateway — ClearRail Payments</strong><span>An independent underwriter that pre-qualifies a merchant tier and fee.</span></li>
+          <li><strong>3. Wholesale Supplier — Meridian Supply Co.</strong><span>An independent supplier that pre-qualifies a Net-30 trade account.</span></li>
+        </ol>
+        <ol class="pipeline" aria-label="Handoff pipeline">
+          <li><span>1</span><strong>KYB Vault</strong><em>Qualify the LLC once</em></li>
+          <li><span>2</span><strong>Consent gate</strong><em>Approve compliance fields</em></li>
+          <li><span>3</span><strong>Gateway and Supplier</strong><em>Only approved fields</em></li>
+          <li><span>4</span><strong>Signed receipt</strong><em>Hash chain you can check</em></li>
+        </ol>
+        <div class="hero-actions">
+          <button id="hero-walkthrough" type="button" class="button">Try 60-Second Handoff</button>
+          <a class="text-link" href="#assistant">Open live vault</a>
+        </div>
+        <figure id="privacy-firewall" class="firewall" data-state="idle">
+          <figcaption>sly_data Privacy Firewall</figcaption>
+          <svg viewBox="0 0 360 430" role="img" aria-labelledby="firewall-title firewall-desc">
+            <title id="firewall-title">Privacy firewall flow</title>
+            <desc id="firewall-desc">Approved compliance fields pass from the KYB Vault through the sly_data firewall to ClearRail Payments and Meridian Supply Co. Passport number, bank balance, and the full EIN bounce back.</desc>
+            <rect x="78" y="6" width="204" height="46" rx="14" fill="#0d1c2b" stroke="#2ec4d6"/>
+            <text x="180" y="26" text-anchor="middle" fill="#e8fbff" font-size="13" font-weight="700">KYB Vault Hub</text>
+            <text x="180" y="42" text-anchor="middle" fill="#8fb4c4" font-size="11">Northstar Goods LLC</text>
+            <g class="packet allow">
+              <rect x="14" y="62" width="92" height="22" rx="11" fill="#12343a" stroke="#2ec4d6"/>
+              <text x="60" y="77" text-anchor="middle" fill="#9af6e4" font-size="9">legal_name</text>
+            </g>
+            <g class="packet allow delay">
+              <rect x="254" y="62" width="92" height="22" rx="11" fill="#12343a" stroke="#2ec4d6"/>
+              <text x="300" y="77" text-anchor="middle" fill="#9af6e4" font-size="9">ein_last4</text>
+            </g>
+            <g class="packet allow">
+              <rect x="14" y="90" width="108" height="22" rx="11" fill="#12343a" stroke="#2ec4d6"/>
+              <text x="68" y="105" text-anchor="middle" fill="#9af6e4" font-size="9">formation_state</text>
+            </g>
+            <g class="packet allow delay">
+              <rect x="250" y="90" width="96" height="22" rx="11" fill="#12343a" stroke="#2ec4d6"/>
+              <text x="298" y="105" text-anchor="middle" fill="#9af6e4" font-size="9">kyb_tier</text>
+            </g>
+            <g class="packet allow">
+              <rect x="128" y="118" width="104" height="22" rx="11" fill="#12343a" stroke="#2ec4d6"/>
+              <text x="180" y="133" text-anchor="middle" fill="#9af6e4" font-size="9">proof_hash</text>
+            </g>
+            <rect class="gate" x="20" y="150" width="320" height="52" rx="16" fill="#102433" stroke="#f59e0b" stroke-width="2"/>
+            <text x="180" y="172" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="700">sly_data Privacy Firewall</text>
+            <text x="180" y="190" text-anchor="middle" fill="#d6c08a" font-size="10">named allow-list only</text>
+            <path d="M48 202 V292" stroke="#1d4b5c" stroke-width="2"/>
+            <path d="M312 202 V292" stroke="#1d4b5c" stroke-width="2"/>
+            <g class="packet deny">
+              <rect x="62" y="214" width="112" height="22" rx="11" fill="#3a1520" stroke="#fb7185"/>
+              <text x="118" y="229" text-anchor="middle" fill="#fecdd3" font-size="9">passport_number</text>
+            </g>
+            <g class="packet deny delay">
+              <rect x="186" y="214" width="112" height="22" rx="11" fill="#3a1520" stroke="#fb7185"/>
+              <text x="242" y="229" text-anchor="middle" fill="#fecdd3" font-size="9">bank_balance</text>
+            </g>
+            <g class="packet deny">
+              <rect x="128" y="242" width="104" height="22" rx="11" fill="#3a1520" stroke="#fb7185"/>
+              <text x="180" y="257" text-anchor="middle" fill="#fecdd3" font-size="9">full_ein</text>
+            </g>
+            <rect x="14" y="292" width="154" height="48" rx="14" fill="#0d1c2b" stroke="#10b981"/>
+            <text x="91" y="312" text-anchor="middle" fill="#e8fbff" font-size="11" font-weight="700">ClearRail Payments</text>
+            <text x="91" y="328" text-anchor="middle" fill="#8fb4c4" font-size="10">approved fields only</text>
+            <rect x="192" y="292" width="154" height="48" rx="14" fill="#0d1c2b" stroke="#f59e0b"/>
+            <text x="269" y="312" text-anchor="middle" fill="#e8fbff" font-size="11" font-weight="700">Meridian Supply Co.</text>
+            <text x="269" y="328" text-anchor="middle" fill="#8fb4c4" font-size="10">trade fields only</text>
+            <text class="block-flag" x="180" y="368" text-anchor="middle" fill="#fb7185" font-size="12" font-weight="700">BLOCKED · ZERO LEAK</text>
+            <text x="180" y="392" text-anchor="middle" fill="#8fb4c4" font-size="10">Sensitive packets bounce at the gate</text>
+          </svg>
+          <p id="firewall-status" class="firewall-status" role="status">Allowed fields pulse through the gate. Private fields stop here.</p>
+        </figure>
+        <div id="vault-status" class="status-panel" aria-label="Vault onboarding status">
+          <div><strong>Northstar Goods LLC</strong><span>Example entity on this vault</span></div>
+          <div><strong>Qualified</strong><span>KYB tier after intake</span></div>
+          <div><strong>EIN last 4 · 2837</strong><span>Full EIN stays in the vault</span></div>
+          <div><strong>Proof 7c3e91ab</strong><span>Shareable verification hash</span></div>
+        </div>
+      </section>
+
+      <section id="dossier" class="panel">
+        <p class="eyebrow">Vault dossier</p>
+        <h2>Full dossier versus the payload that left</h2>
+        <p class="muted">The vault keeps the sensitive record. A specialist receives only the approved fields.</p>
+        <div class="split-diff">
+          <article>
+            <h3>Full Vault Dossier</h3>
+            <div id="vault-dossier" class="dossier-list"></div>
+          </article>
+          <article>
+            <h3>Exact Downstream Payload Received</h3>
+            <p id="payload-counter" class="counter">0 of 0 fields shared · 0 sensitive fields exposed</p>
+            <pre id="received-payload" class="payload">No payload has left the vault yet.</pre>
+          </article>
+        </div>
+      </section>
+
+      <section id="walkthrough" class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Judge walkthrough</p>
+            <h2>Watch the KYB handoff without a model key</h2>
+          </div>
+          <button id="run-walkthrough" type="button" class="button">Show the handoff</button>
+        </div>
+        <p class="muted">The walkthrough uses the same consent, redaction, leak refusal, and receipt code as the live vault. The live vault still runs the published agent network on a model.</p>
+        <ol id="walkthrough-log" class="timeline"></ol>
+        <div id="consent-chips" class="chip-board" hidden></div>
+      </section>
+
+      <section id="consent" class="panel">
+        <p class="eyebrow">Field-level consent</p>
+        <h2>Share compliance fields. Keep private fields.</h2>
+        <p class="muted">Passport number, home address, bank balance, owner date of birth, and the full EIN stay in the KYB Vault. The published network names the same allow-list.</p>
+        <div class="hero-actions">
+          <button id="open-consent" type="button" class="button">Open consent drawer</button>
+          <button id="test-leak" type="button" class="button ghost">Test Blocked Leak</button>
+        </div>
+        <div id="consent-summary" class="chip-board" role="status"></div>
+        <div id="leak-result" class="leak-card" hidden></div>
+      </section>
+
+      <section id="assistant" class="assistant panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Live vault · KYB Vault & Intake Hub</p>
+            <h2>Qualify the business once</h2>
+          </div>
+          <p id="assistant-status" class="status-pill" role="status">Connecting</p>
+        </div>
+        <p class="muted">The agent network runs in this browser. Judges can chat with the keyless live model. A visitor key, if you add one, goes only to Otari, OpenRouter, OpenAI, or Anthropic.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+
+      <section id="intake" class="split">
+        <div>
+          <p class="eyebrow">KYB Vault</p>
+          <h2>What does the business need?</h2>
+          <div id="need-list" class="needs"></div>
+        </div>
+        <form id="intake-form" class="panel">
+          <input type="hidden" id="need_id" name="need_id">
+          <label>Legal name <input name="legal_name" maxlength="80" placeholder="Northstar Goods LLC"></label>
+          <label>Jurisdiction <input name="jurisdiction" maxlength="40" placeholder="Wyoming LLC"></label>
+          <label>Entity status <input name="entity_status" maxlength="20" placeholder="Active"></label>
+          <label>Full EIN, kept in the vault <input name="full_ein" maxlength="20" placeholder="99-0412837" inputmode="numeric"></label>
+          <label>Business category <input name="business_category" maxlength="40" placeholder="E-commerce Retail"></label>
+          <label>Shipping region <input name="shipping_region" maxlength="20" placeholder="US & EU"></label>
+          <label>Passport number <input name="passport_number" maxlength="40"></label>
+          <label>Residential address <input name="residential_address" maxlength="120"></label>
+          <label>Bank balance <input name="bank_balance" maxlength="40"></label>
+          <label>Owner date of birth <input name="ubo_dob" maxlength="20"></label>
+          <button type="submit" class="button">Save business profile</button>
+          <p id="intake-status" role="status"></p>
+        </form>
+      </section>
+
+      <section id="peer-visit" class="panel" hidden>
+        <p class="eyebrow">Specialist website</p>
+        <h2 id="peer-visit-title">Specialist</h2>
+        <p class="muted">The approved packet travels in the page address hash. The specialist returns a receipt.</p>
+        <p><a id="peer-visit-link" href="gateway/">Open Payment Gateway — ClearRail Payments</a></p>
+        <iframe id="peer-frame" title="Specialist website receiving the handoff"></iframe>
+      </section>
+
+      <section id="receipts" class="panel audit">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Receipt certificate</p>
+            <h2>Verified handoff pass</h2>
+          </div>
+          <span id="audit-badge" class="badge">No chain yet</span>
+        </div>
+        <p class="muted">Each hop hashes the inputs, approved fields, origin, time, and parent hash. A blocked leak is logged as its own signed hop.</p>
+        <div id="receipt-list" class="receipts"></div>
+        <div class="hero-actions">
+          <button id="verify-receipts" type="button" class="button">Verify receipts</button>
+          <button id="tamper-field" type="button" class="button ghost">Simulate Tamper</button>
+          <button id="restore-chain" type="button" class="button ghost" hidden>Restore Valid Chain</button>
+        </div>
+        <p id="verify-status" role="status"></p>
+      </section>
+    </main>
+    <aside id="consent-drawer" class="drawer" hidden>
+      <div class="drawer-card" role="dialog" aria-labelledby="consent-title">
+        <h2 id="consent-title">Consent and redaction</h2>
+        <p>Tick only the fields that may leave the KYB Vault. Locked fields never travel.</p>
+        <p id="consent-call" class="hash"></p>
+        <div id="consent-fields"></div>
+        <div class="drawer-actions">
+          <button type="button" class="button" data-consent="confirm">Confirm shared fields</button>
+          <button type="button" class="assistant-decline" data-consent="decline">Keep everything here</button>
+        </div>
+      </div>
+    </aside>
+    <footer>
+      <p>KYB Vault & Intake Hub · Apache-2.0 · Synthetic example data only. Receipts prove what this runtime recorded.</p>
+      <p><a href="gateway/">Payment Gateway — ClearRail Payments</a> · <a href="supplier/">Wholesale Supplier — Meridian Supply Co.</a> · <a href="https://github.com/cognizant-ai-labs/agentic-web">Open Agentic Web spec</a></p>
+    </footer>
+  </body>
+</html>

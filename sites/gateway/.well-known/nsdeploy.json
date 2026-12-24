@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "clearrail_payments",
+      "front_man": "gateway_desk",
+      "aliases": [
+        "clearrail_payments",
+        "gateway_desk"
+      ],
+      "url": "clearrail_payments"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

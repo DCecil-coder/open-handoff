@@ -1,0 +1,18 @@
+{
+  "protocol": "open-handoff/v1",
+  "version": 1,
+  "site": {
+    "name": "ClearRail Payments",
+    "role": "specialist",
+    "network": "clearrail_payments",
+    "summary": "Payment Gateway — ClearRail Payments. Accepts approved KYB fields for merchant underwriting."
+  },
+  "accepts": [
+    {
+      "need": "merchant-underwriting",
+      "shareable_fields": ["legal_name", "jurisdiction", "entity_status", "ein_verified", "ein_last4", "formation_state", "business_category", "shipping_region", "kyb_tier", "proof_hash"],
+      "never_fields": ["passport_number", "residential_address", "bank_balance", "ubo_dob", "full_ein"]
+    }
+  ],
+  "receipt": { "algorithm": "SHA-256", "chain": "parent_hash", "signature": "ECDSA-P-256" }
+}

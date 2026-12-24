@@ -1,0 +1,64 @@
+{
+  "brand": "Wholesale Supplier",
+  "networks": [
+    {
+      "name": "meridian_supply",
+      "front_man": "supplier_desk",
+      "hocon": "./meridian_supply.network.json",
+      "description": "Check Net-30 trade credit, take a consented referral, and open a trade application after you confirm.",
+      "tags": ["open-handoff", "wholesale"],
+      "sample_queries": [
+        "Does Northstar Goods LLC pre-qualify for Net-30 if they ship to the US and EU?",
+        "Open the trade application.",
+        "Can you underwrite card payments for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://open-handoff-ai.lemonhq.workers.dev/v1",
+    "mock": false,
+    "publisher_funded": true,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This supplier answers callers. It does not call other sites."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "meridian_supply",
+    "front_man": "supplier_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#b45309" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "meridian_supply",
+        "front_man": "supplier_desk",
+        "aliases": ["meridian_supply", "supplier_desk"],
+        "url": "meridian_supply"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_supplier_state", "check_trade_credit", "receive_handoff", "open_trade_application"]
+  }
+}

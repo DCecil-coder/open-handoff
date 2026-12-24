@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "open_handoff"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Payment Gateway — ClearRail Payments underwrites a merchant from approved KYB fields and drops passport numbers, home address, bank balances, and owner dates of birth.">
+    <title>Payment Gateway — ClearRail Payments</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="agent-manifest" href="agent-manifest.json">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="mast">
+      <a class="brand" href="./">
+        <svg class="wordmark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#10b981"/><path d="M8 23h20M10 23V14h16v9M14 14V10h8v4" fill="none" stroke="#061a14" stroke-width="2.2" stroke-linecap="round"/><circle cx="18" cy="18.5" r="1.7" fill="#061a14"/></svg>
+        <span class="brand-copy"><strong>ClearRail Payments</strong><em>Merchant underwriting rail</em></span>
+      </a>
+      <nav class="site-switch" aria-label="The three websites">
+        <a href="../" title="KYB Vault & Intake Hub">Vault</a>
+        <a href="./" aria-current="page" title="Payment Gateway — ClearRail Payments">Gateway</a>
+        <a href="../supplier/" title="Wholesale Supplier — Meridian Supply Co.">Supplier</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Payment Gateway — ClearRail Payments</p>
+        <h1>This site underwrites the merchant.</h1>
+        <p class="lede">ClearRail Payments is an independent payment gateway. A referral from the KYB Vault may include the legal name, jurisdiction, entity status, EIN verification, last four, formation state, and business category. Passport numbers, home address, bank balances, owner dates of birth, and the full EIN are dropped.</p>
+        <div class="stat-row">
+          <div><strong>Preferred</strong><span>sample tier</span></div>
+          <div><strong>2.4% + $0.30</strong><span>sample fee</span></div>
+          <div><strong>3</strong><span>open slots</span></div>
+        </div>
+        <div id="gateway-status" class="status-panel" aria-label="Merchant onboarding status">
+          <div><strong id="status-merchant">Awaiting referral</strong><span>Merchant on this rail</span></div>
+          <div><strong id="status-tier">Not quoted</strong><span>Underwriting tier</span></div>
+          <div><strong id="status-ein">EIN last 4 only</strong><span>Full EIN is never stored here</span></div>
+          <div><strong id="status-slot">3 open slots</strong><span>Underwriting board</span></div>
+        </div>
+      </section>
+      <section id="inbox" class="panel" hidden>
+        <p class="eyebrow">Received referral</p>
+        <h2>Compliance fields that arrived</h2>
+        <p class="muted" id="inbox-note">Only accepted KYB fields are kept. Passport number, residential address, bank balance, owner date of birth, and the full EIN are dropped.</p>
+        <div id="inbox-fields" class="chip-board"></div>
+        <p id="eligibility" class="muted"></p>
+        <p id="inbox-receipt" class="hash"></p>
+        <button id="verify-receipt" type="button" class="button">Verify this receipt</button>
+        <p id="verify-status" role="status"></p>
+      </section>
+      <section id="assistant" class="assistant panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Payment Gateway — ClearRail Payments</p>
+            <h2>Ask about eligibility or a slot</h2>
+          </div>
+          <p id="assistant-status" class="status-pill" role="status">Connecting</p>
+        </div>
+        <p class="muted">The agent network runs in this browser. Judges can chat with the keyless live model. A visitor key stays optional.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+      <section id="slots" class="panel">
+        <p class="eyebrow">Underwriting board</p>
+        <h2>Open onboarding slots</h2>
+        <div id="slot-list" class="slot-list"></div>
+      </section>
+    </main>
+    <footer>Payment Gateway — ClearRail Payments · Independent of the KYB Vault and Wholesale Supplier — Meridian Supply Co. · 555-0164</footer>
+  </body>
+</html>

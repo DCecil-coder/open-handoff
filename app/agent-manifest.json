@@ -1,0 +1,65 @@
+{
+  "brand": "KYB Vault",
+  "networks": [
+    {
+      "name": "open_handoff",
+      "front_man": "intake_coordinator",
+      "hocon": "./open_handoff.network.json",
+      "description": "Qualify a business once, match a specialist, and approve which compliance fields may travel.",
+      "tags": ["open-handoff", "kyb"],
+      "sample_queries": [
+        "Northstar Goods LLC is an active Wyoming LLC in e-commerce retail. EIN verified, last 4 2837. We ship to the US and EU.",
+        "Which specialist sites can take a KYB referral?",
+        "Send the consented handoff to ClearRail Payments.",
+        "Can you underwrite the merchant on this vault?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://open-handoff-ai.lemonhq.workers.dev/v1",
+    "mock": false,
+    "publisher_funded": true,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "open",
+    "deny_origins": [],
+    "note": "A KYB vault may call a specialist after the visitor agrees. Private fields stay named in the network allow rules."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "open_handoff",
+    "front_man": "intake_coordinator",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#1f4d45" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "open_handoff",
+        "front_man": "intake_coordinator",
+        "aliases": ["open_handoff", "intake_coordinator"],
+        "url": "open_handoff"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_desk_state", "save_intake", "discover_peers", "send_handoff"]
+  }
+}
