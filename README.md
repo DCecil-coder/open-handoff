@@ -42,7 +42,19 @@ npm run serve
 
 Then open http://127.0.0.1:8080/. The local preview keeps the three sites on one origin at `/`, `/gateway/`, and `/supplier/`. The server sends `Access-Control-Allow-Origin: *` on the public agent files.
 
-The recorded Stage One output is in [CONFORMANCE.md](CONFORMANCE.md). Check Stage One with the official script:
+## Conformance and listing
+
+The official checker `node conformance/check_site.mjs` from [cognizant-ai-labs/agentic-web](https://github.com/cognizant-ai-labs/agentic-web), run on 24 Dec 2026 against the three live HTTPS origins, gave **28/28 PASS (0 warnings, 0 failures)** on each origin. That includes the live-model check P2, where the keyless Worker answered the page's request with 200, and the partner check P5, where the hub asked before contacting ClearRail Payments.
+
+```shell
+node conformance/check_site.mjs https://open-handoff-hub.pages.dev/
+node conformance/check_site.mjs https://clearrail-kyb.pages.dev/
+node conformance/check_site.mjs https://meridian-kyb.pages.dev/
+```
+
+All three origins are listed in the official agentic websites list through [Cognizant PR #381](https://github.com/cognizant-ai-labs/agentic-web/pull/381) (merged).
+
+The earlier local Stage One output, recorded before the keyless Worker was the default router, is in [CONFORMANCE.md](CONFORMANCE.md). That run used the local preview and skipped the real model request. Check the local preview with:
 
 ```shell
 node /path/to/agentic-web/conformance/check_site.mjs http://127.0.0.1:8080/ --local-site
@@ -74,7 +86,7 @@ cd worker
 npx wrangler deploy
 ```
 
-The Worker serves `POST /v1/chat/completions`, `OPTIONS`, and `GET /health`. It calls Workers AI and returns an OpenAI-style chat completion. It sends `Access-Control-Allow-Origin: *`.
+The live Worker is at https://open-handoff-ai.lemonhq.workers.dev (health: https://open-handoff-ai.lemonhq.workers.dev/health). It serves `POST /v1/chat/completions`, `OPTIONS`, and `GET /health`. It calls Workers AI `@cf/meta/llama-3.1-8b-instruct-fast` and returns an OpenAI-style chat completion, so the browser never holds a provider key. It sends `Access-Control-Allow-Origin: *`, caps the request body at 32 KB and 24 messages, and limits each IP to 20 requests per minute.
 
 ## Community kit
 
@@ -88,7 +100,8 @@ node handoff-kit/bin/validate.mjs sites/hub/.well-known/handoff.json
 
 - Receipts prove what this runtime recorded: consented fields, named origin, and an unbroken hash chain. They do not prove what a peer did inside its own systems.
 - The sample sites use fixed underwriting and trade-credit rules. All profile data is synthetic.
-- A live model call needs a visitor key. No publisher key is stored in this repository.
+- Live model calls do not need a visitor key. The default router on all three sites is the keyless proxy at `https://open-handoff-ai.lemonhq.workers.dev`, a Cloudflare Worker that calls Workers AI `@cf/meta/llama-3.1-8b-instruct-fast`. A visitor can optionally add their own key under **AI model settings**. No publisher key is stored in this repository.
+- With the small keyless model, some open-ended chat prompts can loop on tool calls until the agent reaches its step limit. **Try 60-Second Handoff** and the page buttons run the same consent, redaction, leak-refusal, and receipt code, so the full handoff can always be shown.
 - The reference browser runtime is copied unchanged from the Open Agentic Web agentify-website skill. `vendor/agentify-scripts/build_network.mjs` is that skill's network builder, kept so `npm run build` works without a separate clone.
 
 ## License
